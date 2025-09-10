@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "AI Microservices API",
+    "description": "Collection for testing AI microservices including text summarization, document Q&A, and learning path generation",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "API Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/info",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "info"]
+        }
+      }
+    },
+    {
+      "name": "Text Summarization",
+      "item": [
+        {
+          "name": "Summarize Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Artificial intelligence (AI) is intelligence demonstrated by machines, in contrast to the natural intelligence displayed by humans and animals. Leading AI textbooks define the field as the study of intelligent agents: any device that perceives its environment and takes actions that maximize its chance of successfully achieving its goals. Colloquially, the term artificial intelligence is often used to describe machines that mimic cognitive functions that humans associate with the human mind, such as learning and problem solving.\",\n  \"max_length\": 150,\n  \"min_length\": 50,\n  \"summary_type\": \"abstractive\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/summarize",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "summarize"]
+            }
+          }
+        },
+        {
+          "name": "Batch Summarize",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texts\": [\n    \"Machine learning is a method of data analysis that automates analytical model building.\",\n    \"Deep learning is part of a broader family of machine learning methods based on artificial neural networks.\"\n  ],\n  \"max_length\": 100,\n  \"min_length\": 30,\n  \"summary_type\": \"abstractive\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/summarize/batch",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "summarize", "batch"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Document Q&A",
+      "item": [
+        {
+          "name": "Upload Document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"file_content\": \"VGhpcyBpcyBhIHNhbXBsZSBkb2N1bWVudCBhYm91dCBtYWNoaW5lIGxlYXJuaW5nLiBNYWNoaW5lIGxlYXJuaW5nIGlzIGEgc3Vic2V0IG9mIGFydGlmaWNpYWwgaW50ZWxsaWdlbmNlLiBJdCBmb2N1c2VzIG9uIGFsZ29yaXRobXMgdGhhdCBjYW4gbGVhcm4gZnJvbSBkYXRhLg==\",\n  \"file_type\": \"txt\",\n  \"filename\": \"ml_basics.txt\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/documents/upload",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "documents", "upload"]
+            }
+          }
+        },
+        {
+          "name": "List Documents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/documents",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "documents"]
+            }
+          }
+        },
+        {
+          "name": "Ask Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What is machine learning?\",\n  \"max_results\": 5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/documents/qa",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "documents", "qa"]
+            }
+          }
+        },
+        {
+          "name": "Get Document",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/documents/{{document_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "documents", "{{document_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Generate Document Summary",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/documents/{{document_id}}/summary",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "documents", "{{document_id}}", "summary"]
+            }
+          }
+        },
+        {
+          "name": "Delete Document",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/documents/{{document_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "documents", "{{document_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Learning Path",
+      "item": [
+        {
+          "name": "Generate Learning Path",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"Python Programming\",\n  \"skill_level\": \"beginner\",\n  \"time_commitment\": 10,\n  \"learning_style\": \"mixed\",\n  \"goals\": [\"Build web applications\", \"Learn data science basics\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/learning-path",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "learning-path"]
+            }
+          }
+        },
+        {
+          "name": "Get Learning Recommendations",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/learning-path/recommendations?topic=Python Programming&completed_steps=[1,2]",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "learning-path", "recommendations"],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "Python Programming"
+                },
+                {
+                  "key": "completed_steps",
+                  "value": "[1,2]"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Assess Learning Progress",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/learning-path/assessment?topic=Python Programming&self_assessment={\"confidence_level\": 7, \"completed_projects\": 2}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "learning-path", "assessment"],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "Python Programming"
+                },
+                {
+                  "key": "self_assessment",
+                  "value": "{\"confidence_level\": 7, \"completed_projects\": 2}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "document_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
